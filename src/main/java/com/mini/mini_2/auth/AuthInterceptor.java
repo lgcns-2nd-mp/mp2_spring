@@ -19,6 +19,10 @@ public class AuthInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         System.out.println("VALIDATE FOR REQUEST URL : " + request.getRequestURI());
         
+        // TODO: JWT 검증 비활성화 - 테스트 후 주석 제거
+        return true;
+        
+        /* JWT 검증 코드 - 테스트 완료 후 주석 해제
         if (HttpMethod.OPTIONS.matches(request.getMethod())) {
             return true;
         }
@@ -42,6 +46,7 @@ public class AuthInterceptor implements HandlerInterceptor {
         String userId = tokenService.getUserIdFromToken(token);
         request.setAttribute("userId", userId);
         return true;
+        */
     }
 
     private void unauthorized(HttpServletResponse response, String message) throws Exception {
